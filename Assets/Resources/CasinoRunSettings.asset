@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58314c6a0ca47a899aa4ca92ce9c33d2, type: 3}
+  m_Name: CasinoRunSettings
+  m_EditorClassIdentifier:
+  nodeWeights: {x: 65, y: 20, z: 15}
+  eliteChance: 0.15
+  startingGold: 30
+  enemyGold: 2
+  battleGold: 10
+  bossGold: 100
+  rerollBaseCost: 10
+  shopWeaponCost: 30
+  shopRelicCost: 45
+  eventGold: 15
+  eventHealthCost: 10
+  damageBuff: 0.25
+  defenseBuff: 4
+  speedBuff: 0.2
+  criticalBuff: 0.1
+  goldBuff: 0.25
+  damageDebuff: 0.2
+  speedDebuff: 0.2
+  bloodDebtPerSecond: 1
+  wearDebuff: 0.5
+  rangeDebuff: 0.2
+  stillDamagePerSecond: 0.15
+  stillDamageLimit: 0.65
+  fireInterval: 5
+  fireWarning: 1
+  fireDuration: 2
+  fireRadius: 1.7
+  fireDamage: 8
+  scorePerPoint: 100
+  skillBaseCost: 2
+  skillMaxLevel: 10
+  difficultyCount: 3
+  healthPerSkill: 5
+  damagePointsPerSkill: 2
+  difficultyHealthStep: 0.25
+  difficultyGoldStep: 0.2
+  difficultyRerollStep: 0.25

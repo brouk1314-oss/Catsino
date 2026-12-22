@@ -1,0 +1,43 @@
+九命猫 · 美术资源替换说明
+
+入口：Unity 菜单「九命猫 > 美术资源 > 替换资源面板」。
+共享配置：Assets/Resources/CasinoArt.asset，正式局与 Gym 共用。
+修改后保存资源，重新进入运行模式验证。运行中修改不会自动重建已生成对象。
+
+UI
+Interface Prefab 指向包含 CasinoChoiceCanvas 的完整 Canvas Prefab。
+当前已导出 Assets/CasinoUi/CasinoInterface.prefab，保留原界面的图片、按钮与组件绑定。
+双击预制体进入 Prefab Mode，替换 Image 的 Sprite、按钮图片、面板背景和文字样式。
+CasinoCombatHud 的 Icons 列表可按原 key 更换状态、规则、遗物等图标。
+保留 CasinoChoiceCanvas 的 Panels/key/按钮引用，以及 HUD、地图和提示组件。
+更换整套 UI 时，从现有 Prefab 创建变体最方便。
+Interface Settings 指向 CasinoInterfaceSettings.prefab，修改字体、GUISkin、色彩和伤害跳字。
+自定义字体优先替换 Interface Settings 的 Font；Prefab 内单独指定的字体仍按其自身设置显示。
+两个 UI 字段留空时分别沿用场景原来的 UI 和界面设置。
+「导出缺失的共享 UI 预制体」只补齐空的 UI 引用，不覆盖已有配置或同名文件。
+
+武器
+面板的武器区域读取 CasinoBalance 中的美术字段，不需要修改数值和机制。
+可更换 Icon、Held Model、动画控制器、弹丸、部署物、召唤物、普攻/特殊/命中特效。
+用 Hold Position / Hold Rotation 调整手持位置；模型大小在 Prefab 内调整。
+动画控制器使用 Attack / Special Trigger，名称可改；没有对应 Trigger 时跳过动画。
+Icon 同时用于战斗 HUD 和扭蛋武器展示，空值继续使用 HUD 配置图标。
+
+角色与特效
+在共享美术配置中替换主角、各类敌人、首领、召唤帮手和弹丸等 Prefab。
+角色原点放在脚底、面向本地 +Z；只替换外观，移动/血量等仍由原逻辑控制。
+召唤阵、预警和命中特效也可以更换。预警与命中特效按直径 1 制作。
+显式配置优先于场景「美术资源（拖入模型或 Prefab）」旧模型槽；空值再使用旧模型或灰盒。
+
+场景
+Arena 用于竞技场（包括 Gym）；模型中心为原点、地面高度 0，按约 20×14 米制作。
+运行时 Arena 与灰盒一样按 ArenaScale 扩大，使画面边界与活动范围一致。
+正式地牢使用 Room Floor、Corridor Floor、Wall、Corridor Rail、Combat Door、Shop Counter、Event Altar。
+这些模块用中心原点、1×1×1 的基准尺寸制作，运行时按当前生成尺寸缩放，不改变地牢通路与战斗边界。
+模块留空时使用对应的灰盒形状和颜色。导入材质保留自己的外观，不自动套用灰盒颜色。
+Room Layouts 可以指定房型池，每个 Prefab 保留 CasinoRoomLayout 及其出生点引用。
+空数组或全为空时沿用 Resources/CasinoRooms；重复条目只加载一次。
+房型按名称排序，Gym 房型编号沿用此顺序。
+出口房在面板底部更换完整 CasinoGachaMachine Prefab，并保留其交互组件和引用。
+
+资源在 Assets 下可以自由组织；拖入配置后由 Unity 引用，不要求替换 Prefab 放在 Resources 中。

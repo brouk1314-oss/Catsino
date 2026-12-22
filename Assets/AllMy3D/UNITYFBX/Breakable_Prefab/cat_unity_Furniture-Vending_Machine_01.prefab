@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &312177030613208010
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.17572087
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.120000504
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.6202893
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      propertyPath: m_Name
+      value: cat_unity_Furniture-Vending_Machine_01
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -6605030179418497815}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1217103937640009704}
+  m_SourcePrefab: {fileID: 100100000, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+--- !u!1 &618253786757052059 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 91d60bbd657c3224aa3cd5f2eee16a79, type: 3}
+  m_PrefabInstance: {fileID: 312177030613208010}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &-6605030179418497815
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618253786757052059}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.2942529, y: 2.43207, z: 1.0182297}
+  m_Center: {x: 0, y: 1.216035, z: -0.00000011920929}
+--- !u!114 &1217103937640009704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 618253786757052059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e516d41449fbc1849b843ee47622d78e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CasinoBreakable
+  severity: 1
+  fragmentsPerSquareUnit: 0.8
+  minimumFragments: 32
+  maximumFragments: 72
+  fragmentSizeVariation: 0.65
+  fragmentSpawnGap: 0
+  directionalSpeed: 0
+  scatterSpeed: 0.5
+  upwardSpeed: 3
+  fragmentMotionSpeedMultiplier: 0.7
+  spinDegreesPerSecond: 320
+  fragmentMaterials:
+  - {fileID: 2100000, guid: 2805a8f9e5760c24997977b7f1b28780, type: 2}
+  fragmentTextureZoom: 100
+  fragmentTextureRandomOffset: 1
+  fragmentTextureRandomOffsetMin: 0
+  fragmentTextureCenter: {x: 1, y: 1}
+  fragmentTextureDirectionMin: 0
+  fragmentTextureDirectionMax: 360
+  fragmentLifetime: 1
+  fadeTime: 0.4
+  bounce: 0.5
+  blockMovement: 1
+  enemyShotsCanBreak: 1
+  fragmentPrefab: {fileID: 0}
+  visualRoot: {fileID: 0}

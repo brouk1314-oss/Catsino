@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1d01f18d8978414d99eeca5a727c36e, type: 3}
+  m_Name: CasinoCoinSettings
+  m_EditorClassIdentifier: Assembly-CSharp::CasinoCoinSettings
+  enemies:
+  - enemy: "\u6251\u514B\u724C\u5806"
+    amountWeightRatio: 0.7
+  - enemy: "\u516D\u9762\u9AB0\u5B50"
+    amountWeightRatio: 0.73
+  - enemy: "\u7B79\u7801"
+    amountWeightRatio: 0.78
+  - enemy: "\u5929\u5E73"
+    amountWeightRatio: 0.76
+  - enemy: "\u7FB8\u5F31\u8D4C\u573A\u770B\u5B88"
+    amountWeightRatio: 0.72
+  - enemy: "\u826F\u5B50\u8D4C\u573A\u770B\u5B88"
+    amountWeightRatio: 0.82
+  - enemy: "\u8F6E\u76D8\u9B54"
+    amountWeightRatio: 0.9
+  coinPrefab: {fileID: 0}
+  scatterRadius: 2.6
+  flightSeconds: 0.6
+  arcHeight: 2.3
+  magnetRadius: 3.2
+  magnetAcceleration: 35
+  maximumMagnetSpeed: 20
+  collectDistance: 0.45

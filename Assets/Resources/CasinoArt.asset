@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fef8e026b45e8c4fba31192f79c27b9, type: 3}
+  m_Name: CasinoArt
+  m_EditorClassIdentifier: Assembly-CSharp::CasinoArt
+  interfacePrefab: {fileID: 2120728598793583023, guid: 0a7c671882fee1c4dbe69f227d8197fe, type: 3}
+  interfaceSettings: {fileID: 1746980297474594822, guid: f918eb1767c2a9341b0e48c43196faa6, type: 3}
+  roomFloor: {fileID: 0}
+  corridorFloor: {fileID: 0}
+  wall: {fileID: 6203449413981685617, guid: cc1065cbf7e5cac4c995dd60d4229ab1, type: 3}
+  corridorRail: {fileID: 6203449413981685617, guid: cc1065cbf7e5cac4c995dd60d4229ab1, type: 3}
+  combatDoor: {fileID: 0}
+  shopCounter: {fileID: 0}
+  eventAltar: {fileID: 0}
+  environmentStyle: {fileID: 11400000, guid: cdfacbe6584a3404f9c270c492ea910b, type: 2}
+  roomLayouts:
+  - {fileID: 1004, guid: 75c6b71ce09d4e92af3fd9139d648803, type: 3}
+  - {fileID: 1004, guid: 75c6b71ce09d4e92af3fd9139d648801, type: 3}
+  - {fileID: 1004, guid: 75c6b71ce09d4e92af3fd9139d648802, type: 3}
+  - {fileID: 1374345667971856539, guid: 98cf9ce5964a66a49ae0d4dff81c35ce, type: 3}
+  - {fileID: 7358965785062952784, guid: 813b6d7738cafb84fbe8f651fd194a8d, type: 3}
+  - {fileID: 3231325984221997255, guid: a50ceeebf2d31ae4db12aa3704be6d5d, type: 3}
+  arena: {fileID: 0}
+  cat: {fileID: 919132149155446097, guid: 63590474179719c4ebfa5ba22ce99cc4, type: 3}
+  cards: {fileID: 0}
+  dice: {fileID: 0}
+  chip: {fileID: 0}
+  scale: {fileID: 0}
+  guard: {fileID: 0}
+  bruiser: {fileID: 0}
+  rouletteDemon: {fileID: 0}
+  summoningCircle: {fileID: 0}
+  familiar: {fileID: 0}
+  playerProjectile: {fileID: 0}
+  enemyProjectile: {fileID: 0}
+  attackWarning: {fileID: 0}
+  hitEffect: {fileID: 0}

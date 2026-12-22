@@ -1,0 +1,1148 @@
+{
+  "entries": [{"key":"hud.relic.source","text":"Obtained from: {0}"},
+{"key":"relic.source.levelreward","text":"Relic level clear reward"},
+{"key":"relic.source.barpurchase","text":"Casino bar purchase"},
+{"key":"relic.source.training","text":"Training preset (Gym only)"},
+
+    {
+      "key": "hud.effect.empty",
+      "text": "No effect in this slot."
+    },
+    {
+      "key": "hud.weapon.empty",
+      "text": "Empty Weapon Slot"
+    },
+    {
+      "key": "hud.weapon.empty.body",
+      "text": "Pick a weapon from a chest to fill this slot."
+    },
+    {
+      "key": "hud.weapon.body",
+      "text": "Energy {0:0.#}/{1:0.#}\nSwitch with 1-3 or the mouse wheel."
+    },
+    {
+      "key": "hud.effect.lowpower",
+      "text": "Low Power"
+    },
+    {
+      "key": "hud.effect.lowpower.body",
+      "text": "Weapon Energy is empty.\nAttack speed: {0:0.#}% of normal.\nDamage: {1:0.#}% of normal.\nUnequip this weapon to recover Energy."
+    },
+    {
+      "key": "hud.effect.contract",
+      "text": "Blood Contract"
+    },
+    {
+      "key": "hud.effect.contract.body",
+      "text": "{0} contract stacks.\nChip damage +{1:0.#}%."
+    },
+    {
+      "key": "hud.effect.copy",
+      "text": "Copied Damage"
+    },
+    {
+      "key": "hud.effect.copy.body",
+      "text": "Your next chip attack adds {0:0.#} damage."
+    },
+    {
+      "key": "hud.effect.weaponshield",
+      "text": "Orbiting Shield"
+    },
+    {
+      "key": "hud.effect.weaponshield.body",
+      "text": "Blocks attacks from the shield's direction within a {0:0.#} degree arc. Protection pauses while the shield is thrown."
+    },
+    {
+      "key": "hud.effect.dashrush",
+      "text": "Dash Speed"
+    },
+    {
+      "key": "hud.effect.dashrush.body",
+      "text": "Movement speed +{0:0.#}%.\n{1:0.0}s remaining."
+    },
+    {
+      "key": "hud.rule.fire",
+      "text": "Fire appears every {0:0.#}s, with a {1:0.#}s warning. It lasts {2:0.#}s and deals {3:0.#} damage per tick."
+    },
+    {
+      "key": "hud.rule.still",
+      "text": "While standing still, gain +{0:0.#}% damage per second, up to +{1:0.#}%. Moving resets the bonus."
+    },
+    {
+      "key": "hud.rule.dash",
+      "text": "Dashing pierces enemies for {0:0.#} damage. Each enemy is hit once per dash."
+    },
+    {
+      "key": "hud.rule.shield",
+      "text": "Avoid enemy damage for {0:0.#}s to gain one hit of protection."
+    },
+    {
+      "key": "hud.rule.mouse",
+      "text": "Stay inside the summoning circle for {0:0.#}s to summon a mouse. It bites for {1:0.#} damage every {2:0.##}s."
+    },
+    {
+      "key": "hud.rule.rage",
+      "text": "Deal 100 damage to enter Rage for 7s. Rage grants +40% damage."
+    },
+    {
+      "key": "hud.relic.spring",
+      "text": "After 3s without attacking, your next attack deals {0:0.##}x damage."
+    },
+    {
+      "key": "hud.relic.frenzy",
+      "text": "Press Q for {0:0.##}x damage for {1:0.#}s. Afterwards, damage falls to {2:0.#}% for {3:0.#}s.\nReady in {4:0.0}s."
+    },
+    {
+      "key": "hud.relic.tempo",
+      "text": "Continuous attacks ramp attack speed from {0:0.#}% to {1:0.#}% over {2:0.#}s."
+    },
+    {
+      "key": "hud.relic.elemental",
+      "text": "Deal {0:0.#} elemental damage to one enemy to trigger an explosion for {1:0.#} damage in a {2:0.#}m radius. Each enemy has a {3:0.#}s cooldown."
+    },
+    {
+      "key": "hud.relic.echo",
+      "text": "Attacks summon an afterimage that replays your actions after {0:0.#}s. The afterimage lasts {1:0.#}s."
+    },
+    {
+      "key": "hud.relic.multi",
+      "text": "Press E to attack with every equipped weapon until their Energy is exhausted, then refill one random weapon."
+    },
+    {
+      "key": "hud.relic.multi.active",
+      "text": "All equipped weapons are attacking. When all Energy is exhausted, one random weapon refills."
+    },
+    {
+      "key": "hud.relic.dash",
+      "text": "After a dash, movement speed increases by {0:0.#}% for {1:0.#}s."
+    },
+    {
+      "key": "hud.reel.0.0",
+      "text": "Frenzied Gambler"
+    },
+    {
+      "key": "hud.reel.0.1",
+      "text": "Lucky Feet"
+    },
+    {
+      "key": "hud.reel.0.2",
+      "text": "Lucky Charm"
+    },
+    {
+      "key": "hud.reel.0.3",
+      "text": "Gambler's Instinct"
+    },
+    {
+      "key": "hud.reel.0.4",
+      "text": "Fortune's Favor"
+    },
+    {
+      "key": "hud.reel.1.0",
+      "text": "Bad Luck"
+    },
+    {
+      "key": "hud.reel.1.1",
+      "text": "Weapon Curse"
+    },
+    {
+      "key": "hud.reel.1.2",
+      "text": "Heavy Shackles"
+    },
+    {
+      "key": "hud.reel.1.3",
+      "text": "Blood Debt"
+    },
+    {
+      "key": "hud.reel.1.4",
+      "text": "Devil's Gaze"
+    },
+    {
+      "key": "hud.reel.2.0",
+      "text": "Hot Tables"
+    },
+    {
+      "key": "hud.reel.2.1",
+      "text": "Strength in Stillness"
+    },
+    {
+      "key": "hud.reel.2.2",
+      "text": "Thunder Dash"
+    },
+    {
+      "key": "hud.reel.2.3",
+      "text": "Lucky Protection"
+    },
+    {
+      "key": "hud.reel.2.4",
+      "text": "Mouse Pact"
+    },
+    {
+      "key": "hud.reel.2.5",
+      "text": "Gambler's Rage"
+    },
+    {
+      "key": "dev.reel.demo",
+      "text": "Developer - Slot Machine Demo"
+    },
+    {
+      "key": "dev.reel.exit",
+      "text": "Exit Demo (Esc)"
+    },
+    {
+      "key": "dev.weapons",
+      "text": "Weapon Tools"
+    },
+    {
+      "key": "dev.rules",
+      "text": "Developer - Next Room Rule"
+    },
+    {
+      "key": "dev.rule.help",
+      "text": "Demo recording: override the next non-boss combat room only.\nSlot results and their spin order stay unchanged. Apply saves; Close cancels edits."
+    },
+    {
+      "key": "dev.rule.normal",
+      "text": "Normal Slot Rules (No Override)"
+    },
+    {
+      "key": "dev.rule.choice",
+      "text": "Next room: {0}"
+    },
+    {
+      "key": "dev.rule.apply",
+      "text": "Apply for Next Room"
+    },
+    {
+      "key": "dev.rule.active",
+      "text": "Demo: {0}"
+    },
+    {
+      "key": "dev.rule.fire",
+      "text": "Fire Zones"
+    },
+    {
+      "key": "dev.rule.stillness",
+      "text": "Stillness Power"
+    },
+    {
+      "key": "dev.rule.dash",
+      "text": "Piercing Dash"
+    },
+    {
+      "key": "dev.rule.shield",
+      "text": "Blue Shield"
+    },
+    {
+      "key": "dev.rule.summon",
+      "text": "Mouse Summon"
+    },
+    {
+      "key": "dev.rule.rage",
+      "text": "Rage"
+    },
+    {
+      "key": "home.title",
+      "text": "Devil's Casino - Chapter One"
+    },
+    {
+      "key": "home.help",
+      "text": "Chapter One Demo | Growth points: {0}\nDifficulty {1}"
+    },
+    {
+      "key": "home.start",
+      "text": "Choose Starting Weapons"
+    },
+    {
+      "key": "home.difficulty",
+      "text": "Difficulty {0} - Change"
+    },
+    {
+      "key": "home.skills",
+      "text": "Permanent Skills"
+    },
+    {
+      "key": "home.codex",
+      "text": "Collection"
+    },
+    {
+      "key": "skills.help",
+      "text": "Growth points: {0}\nUpgrades persist after death."
+    },
+    {
+      "key": "skills.health",
+      "text": "Vitality Lv.{0} - {1} points"
+    },
+    {
+      "key": "skills.damage",
+      "text": "Power Lv.{0} - {1} points"
+    },
+    {
+      "key": "codex.cat",
+      "text": "Nine-Lived Cat"
+    },
+    {
+      "key": "codex.help",
+      "text": "Collection {0}/{1} - Discovered items"
+    },
+    {
+      "key": "codex.found",
+      "text": "Found: {0}"
+    },
+    {
+      "key": "codex.locked",
+      "text": "Undiscovered: {0}"
+    },
+    {
+      "key": "codex.risk",
+      "text": "Challenge: Accept a risky bargain"
+    },
+    {
+      "key": "codex.elite",
+      "text": "Challenge: Defeat an elite room"
+    },
+    {
+      "key": "codex.boss",
+      "text": "Challenge: Defeat the chapter boss"
+    },
+    {
+      "key": "shop.title",
+      "text": "Casino Shop"
+    },
+    {
+      "key": "shop.help",
+      "text": "Gold: {0}\nEach offer can be bought once per visit."
+    },
+    {
+      "key": "shop.weapon",
+      "text": "Weapon Chest - {0} gold"
+    },
+    {
+      "key": "shop.relic",
+      "text": "{0} - {1} gold"
+    },
+    {
+      "key": "reel.spinning",
+      "text": "Spinning {0}..."
+    },
+    {
+      "key": "reel.result",
+      "text": "New {0}"
+    },
+    {
+      "key": "reel.reroll",
+      "text": "Reroll - {0} gold (Have {1})"
+    },
+    {
+      "key": "reel.continue",
+      "text": "Continue Exploring"
+    },
+    {
+      "key": "reel.bossDisabled",
+      "text": "Fate Reels - Suspended"
+    },
+    {
+      "key": "reel.bossHelp",
+      "text": "All three ordinary reel effects are suspended during this boss battle."
+    },
+    {
+      "key": "buff.defense",
+      "text": "Defense +{0:0.#}"
+    },
+    {
+      "key": "buff.critical",
+      "text": "Critical chance +{0:0.#}%"
+    },
+    {
+      "key": "buff.gold",
+      "text": "Gold gained +{0:0.#}%"
+    },
+    {
+      "key": "debuff.blood",
+      "text": "Blood Debt: lose {0:0.#} HP/s"
+    },
+    {
+      "key": "debuff.range",
+      "text": "Attack range -{0:0.#}%"
+    },
+    {
+      "key": "rule.fire",
+      "text": "Hot Tables: periodic fire zones"
+    },
+    {
+      "key": "event.offer",
+      "text": "Trade {1:0.#} HP for {0} gold, or leave."
+    },
+    {
+      "key": "event.accept",
+      "text": "Accept the Bargain"
+    },
+    {
+      "key": "node.shop",
+      "text": "Shop + Combat"
+    },
+    {
+      "key": "hud.gold",
+      "text": "Gold {0}"
+    },
+    {
+      "key": "common.inactive",
+      "text": "Inactive"
+    },
+    {
+      "key": "common.none",
+      "text": "None"
+    },
+    {
+      "key": "common.random",
+      "text": "Random"
+    },
+    {
+      "key": "common.previous",
+      "text": "<"
+    },
+    {
+      "key": "common.next",
+      "text": ">"
+    },
+    {
+      "key": "common.close",
+      "text": "Close"
+    },
+    {
+      "key": "weapon.0.0",
+      "text": "Sword"
+    },
+    {
+      "key": "weapon.0.1",
+      "text": "Ridiculously Long Sword"
+    },
+    {
+      "key": "weapon.0.2",
+      "text": "Sword and Shield"
+    },
+    {
+      "key": "weapon.0.3",
+      "text": "Twin Gunblade"
+    },
+    {
+      "key": "weapon.0.4",
+      "text": "Black Hole Sword"
+    },
+    {
+      "key": "weapon.1.0",
+      "text": "Pistol"
+    },
+    {
+      "key": "weapon.1.1",
+      "text": "Auto Pistol"
+    },
+    {
+      "key": "weapon.1.2",
+      "text": "Master Key"
+    },
+    {
+      "key": "weapon.1.3",
+      "text": "Magnetic Storm"
+    },
+    {
+      "key": "weapon.2.0",
+      "text": "Staff"
+    },
+    {
+      "key": "weapon.2.1",
+      "text": "Lightning Staff"
+    },
+    {
+      "key": "weapon.2.2",
+      "text": "Dark Magic Staff"
+    },
+    {
+      "key": "weapon.2.3",
+      "text": "Holy Light Staff"
+    },
+    {
+      "key": "weapon.3.0",
+      "text": "Spinning Chip"
+    },
+    {
+      "key": "weapon.3.1",
+      "text": "Vampiric Chip"
+    },
+    {
+      "key": "weapon.3.2",
+      "text": "Cardsharp Chip"
+    },
+    {
+      "key": "weapon.3.3",
+      "text": "All-In Chip"
+    },
+    {
+      "key": "weapon.4.0",
+      "text": "Fire Orb"
+    },
+    {
+      "key": "weapon.4.1",
+      "text": "Demon Whelp"
+    },
+    {
+      "key": "weapon.4.2",
+      "text": "Cerberus"
+    },
+    {
+      "key": "weapon.withRarity",
+      "text": "[{0}] {1}"
+    },
+    {
+      "key": "rarity.0",
+      "text": "White"
+    },
+    {
+      "key": "rarity.1",
+      "text": "Green"
+    },
+    {
+      "key": "rarity.2",
+      "text": "Blue"
+    },
+    {
+      "key": "rarity.3",
+      "text": "Orange"
+    },
+    {
+      "key": "enemy.0",
+      "text": "Card Stack"
+    },
+    {
+      "key": "enemy.1",
+      "text": "Six-Sided Die"
+    },
+    {
+      "key": "enemy.2",
+      "text": "Casino Chip"
+    },
+    {
+      "key": "enemy.3",
+      "text": "Scales"
+    },
+    {
+      "key": "enemy.4",
+      "text": "Casino Guard"
+    },
+    {
+      "key": "enemy.5",
+      "text": "Heavy Casino Guard"
+    },
+    {
+      "key": "enemy.6",
+      "text": "Roulette Demon"
+    },
+    {
+      "key": "room.boss",
+      "text": "Roulette Arena"
+    },
+    {
+      "key": "room.lobby",
+      "text": "Casino Lobby"
+    },
+    {
+      "key": "room.chipCross",
+      "text": "Chip Crossroads"
+    },
+    {
+      "key": "room.redCarpet",
+      "text": "Red Carpet Hall"
+    },
+    {
+      "key": "room.splitTables",
+      "text": "Twin Tables"
+    },
+    {
+      "key": "rule.charge",
+      "text": "Hold left click to charge. Release to attack."
+    },
+    {
+      "key": "rule.stillness",
+      "text": "Stand still to gradually increase damage."
+    },
+    {
+      "key": "rule.dash",
+      "text": "Dash through enemies to damage them."
+    },
+    {
+      "key": "rule.shield",
+      "text": "Avoid enemy damage for {0:0.#}s to block one hit."
+    },
+    {
+      "key": "rule.summon",
+      "text": "Stand in the circle for {0:0.#}s to summon a mouse ally."
+    },
+    {
+      "key": "rule.rage",
+      "text": "Deal 100 damage to enter Rage."
+    },
+    {
+      "key": "reel.buff",
+      "text": "Buff"
+    },
+    {
+      "key": "reel.debuff",
+      "text": "Debuff"
+    },
+    {
+      "key": "reel.rule",
+      "text": "Room Rule"
+    },
+    {
+      "key": "reel.updated",
+      "text": "[NEW]"
+    },
+    {
+      "key": "reel.kept",
+      "text": "[UNCHANGED]"
+    },
+    {
+      "key": "reel.title",
+      "text": "Fate Reels ({0}s)"
+    },
+    {
+      "key": "buff.damage",
+      "text": "Damage +{0:0.#}%"
+    },
+    {
+      "key": "buff.speed",
+      "text": "Move speed +{0:0.#}%"
+    },
+    {
+      "key": "buff.repair",
+      "text": "Stowed weapon repair {0:+0.#;-0.#;0}/s"
+    },
+    {
+      "key": "debuff.damage",
+      "text": "Damage dealt -{0:0.#}%"
+    },
+    {
+      "key": "debuff.wear",
+      "text": "Energy cost +{0:0.#}%"
+    },
+    {
+      "key": "debuff.speed",
+      "text": "Move speed -{0:0.#}%"
+    },
+    {
+      "key": "loadout.title",
+      "text": "Nine Lives: The Last Bet"
+    },
+    {
+      "key": "loadout.story",
+      "text": "You lost eight lives in the devil's casino. Wager your last life and fight to win them back. Choose two different starting weapons."
+    },
+    {
+      "key": "loadout.selected",
+      "text": "[Selected] {0}"
+    },
+    {
+      "key": "map.title",
+      "text": "Devil's Casino - Route Map"
+    },
+    {
+      "key": "map.progress",
+      "text": "Chapter One | Map tier {0}/{1}"
+    },
+    {
+      "key": "map.help",
+      "text": "Scroll or drag to browse. Gold: available. Green: visited."
+    },
+    {
+      "key": "node.entrance",
+      "text": "Entrance"
+    },
+    {
+      "key": "node.event",
+      "text": "Event + Combat"
+    },
+    {
+      "key": "node.rest",
+      "text": "Rest + Battle"
+    },
+    {
+      "key": "node.elite",
+      "text": "Elite Battle"
+    },
+    {
+      "key": "node.battle",
+      "text": "Battle"
+    },
+    {
+      "key": "node.current",
+      "text": "{0} [Here]"
+    },
+    {
+      "key": "event.title",
+      "text": "Double or Nothing"
+    },
+    {
+      "key": "event.body",
+      "text": "Raise the stakes to face extra enemies and earn more XP, or leave for a normal fight."
+    },
+    {
+      "key": "event.raise",
+      "text": "Raise the Stakes"
+    },
+    {
+      "key": "event.leave",
+      "text": "Leave"
+    },
+    {
+      "key": "rest.title",
+      "text": "Rest Stop"
+    },
+    {
+      "key": "rest.heal",
+      "text": "Rest - Heal 28 HP and enter battle"
+    },
+    {
+      "key": "rest.repair",
+      "text": "Fully repair stowed weapons and enter battle"
+    },
+    {
+      "key": "loot.title",
+      "text": "Stairway Chest"
+    },
+    {
+      "key": "loot.body",
+      "text": "Choose one of the three weapons in the chest."
+    },
+    {
+      "key": "loot.skip",
+      "text": "Skip Chest"
+    },
+    {
+      "key": "replace.title",
+      "text": "Replace a Weapon"
+    },
+    {
+      "key": "replace.body",
+      "text": "Make room for {0}."
+    },
+    {
+      "key": "replace.drop",
+      "text": "Discard {0}"
+    },
+    {
+      "key": "replace.back",
+      "text": "Back to Chest"
+    },
+    {
+      "key": "relic.springfist",
+      "text": "Spring Fist"
+    },
+    {
+      "key": "relic.frenzy",
+      "text": "Frenzy"
+    },
+    {
+      "key": "relic.tempo",
+      "text": "Rising Tempo"
+    },
+    {
+      "key": "relic.elementalburst",
+      "text": "Elemental Burst"
+    },
+    {
+      "key": "relic.afterimage",
+      "text": "Afterimage"
+    },
+    {
+      "key": "relic.multihand",
+      "text": "Multitasker"
+    },
+    {
+      "key": "relic.dashrush",
+      "text": "Dash Rush"
+    },
+    {
+      "key": "relic.frenzyHud",
+      "text": "Q Frenzy  {0}s"
+    },
+    {
+      "key": "relic.multihandHud",
+      "text": "E Multitasker"
+    },
+    {
+      "key": "relic.multihandActive",
+      "text": "Multitasker active"
+    },
+    {
+      "key": "chip.doubled",
+      "text": "Double!"
+    },
+    {
+      "key": "gym.title",
+      "text": "Casino Gym - Test Arena"
+    },
+    {
+      "key": "gym.help",
+      "text": "Choose your loadout, opponents, and rules. Press F1 to return."
+    },
+    {
+      "key": "gym.weapon",
+      "text": "Weapon {0}: {1}"
+    },
+    {
+      "key": "gym.allEnemies",
+      "text": "All Normal Enemies"
+    },
+    {
+      "key": "gym.enemy",
+      "text": "Opponent: {0}"
+    },
+    {
+      "key": "gym.rule",
+      "text": "Rule: {0}"
+    },
+    {
+      "key": "gym.room",
+      "text": "Room: {0}"
+    },
+    {
+      "key": "gym.start",
+      "text": "Start Test"
+    },
+    {
+      "key": "gym.won",
+      "text": "Test Complete - Enemies Cleared"
+    },
+    {
+      "key": "gym.lost",
+      "text": "Test Ended - You Fell"
+    },
+    {
+      "key": "gym.back",
+      "text": "Return to Gym (F1)"
+    },
+    {
+      "key": "dev.title",
+      "text": "Developer Tools"
+    },
+    {
+      "key": "dev.help",
+      "text": "Press Z + X + C or Esc to close. Combat is paused."
+    },
+    {
+      "key": "dev.slot",
+      "text": "Slot {0}: {1}"
+    },
+    {
+      "key": "dev.empty",
+      "text": "Equip a weapon first."
+    },
+    {
+      "key": "dev.replace",
+      "text": "Replace with: {0}"
+    },
+    {
+      "key": "dev.apply",
+      "text": "Apply Weapon Swap"
+    },
+    {
+      "key": "dev.done",
+      "text": "Slot {0} updated. Rarity kept."
+    },
+    {
+      "key": "run.won",
+      "text": "Chapter One Complete"
+    },
+    {
+      "key": "run.lost",
+      "text": "The House Took Your Last Life"
+    },
+    {
+      "key": "run.score",
+      "text": "Score: {0} / Points earned: {1} / Total: {2}"
+    },
+    {
+      "key": "run.restart",
+      "text": "Play Again"
+    },
+    {
+      "key": "hud.health",
+      "text": "Last Life  HP {0}/{1:0.#}"
+    },
+    {
+      "key": "hud.progress",
+      "text": "Rooms {0}/{1}"
+    },
+    {
+      "key": "hud.breached",
+      "text": "Contract Broken"
+    },
+    {
+      "key": "hud.dash",
+      "text": "Dash {0}/{1}"
+    },
+    {
+      "key": "hud.reels",
+      "text": "Fate Reels - Next: {0}"
+    },
+    {
+      "key": "hud.reelValues",
+      "text": "Buff: {0}\nDebuff: {1}\nRule: {2}"
+    },
+    {
+      "key": "hud.reloading",
+      "text": "Reloading"
+    },
+    {
+      "key": "hud.weaponSlot",
+      "text": "{0}  {1}\nEnergy {2:0}/{3:0}"
+    },
+    {
+      "key": "hud.controls",
+      "text": "WASD Move / LMB Attack / RMB Special / Shift Dash / 1-3 or Wheel Swap"
+    },
+    {
+      "key": "hud.shield",
+      "text": "Shield ready"
+    },
+    {
+      "key": "hud.rage",
+      "text": "Rage active"
+    },
+    {
+      "key": "hud.summon",
+      "text": "Summoning: {0:0.0}/5s"
+    },
+    {
+      "key": "boss.spinning",
+      "text": "Wheel spinning..."
+    },
+    {
+      "key": "boss.countdown",
+      "text": "Next spin: {0}s"
+    },
+    {
+      "key": "boss.gold",
+      "text": "Gold: Damage up"
+    },
+    {
+      "key": "boss.red",
+      "text": "Red: Roulette Barrage"
+    },
+    {
+      "key": "boss.purple",
+      "text": "Purple: Move speed up"
+    },
+    {
+      "key": "hud.weapon.light",
+      "text": "LIGHT ATTACK"
+    },
+    {
+      "key": "hud.weapon.special",
+      "text": "SPECIAL ATTACK"
+    },
+    {
+      "key": "hud.weapon.attackStats",
+      "text": "Interval: {0}s  |  Energy: {1}"
+    },
+    {
+      "key": "hud.attack.none",
+      "text": "This weapon has no special attack."
+    },
+    {
+      "key": "hud.attack.sword.light",
+      "text": "Slash for {0} damage within {1}m."
+    },
+    {
+      "key": "hud.attack.sword.special",
+      "text": "Lunge {0}m toward your aim and slash for {1} damage within {2}m."
+    },
+    {
+      "key": "hud.attack.long.light",
+      "text": "Sweep with an extra-long blade for {0} damage, reaching {1}m."
+    },
+    {
+      "key": "hud.attack.shield.light",
+      "text": "Charge up to {2}s: slash for {0}-{1} damage. Charged attacks lunge {3}m toward your aim."
+    },
+    {
+      "key": "hud.attack.shield.special",
+      "text": "Throw a shield for {0} damage per hit, bouncing between up to {1} enemies before returning. While orbiting, it blocks attacks in a {2}-degree arc."
+    },
+    {
+      "key": "hud.attack.gunblade.light",
+      "text": "Charge up to {2}s: slash for {0}-{1} damage. Charged attacks lunge {3}m toward your aim."
+    },
+    {
+      "key": "hud.attack.gunblade.special",
+      "text": "Strike nearby enemies for {0} damage within {1}m and knock them back {2}m."
+    },
+    {
+      "key": "hud.attack.void.special",
+      "text": "Hold to pull enemies from within {0}m. Release a {1}-degree slash for {2}-{3} damage (max charge {4}s), reaching {5}m and knocking enemies back {6}m."
+    },
+    {
+      "key": "hud.attack.pistol.light",
+      "text": "Fire a bullet toward your aim for {0} damage."
+    },
+    {
+      "key": "hud.attack.gun.special",
+      "text": "Fire a spread of {0} bullets, dealing {1} damage per bullet."
+    },
+    {
+      "key": "hud.attack.auto.light",
+      "text": "Hold to fire automatically for {0} damage per bullet. Each shot has a {1}% chance to fire {2} bullets."
+    },
+    {
+      "key": "hud.attack.auto.special",
+      "text": "Fire an empowered shot for {0} damage per bullet, with a {1}% chance to fire {2} bullets."
+    },
+    {
+      "key": "hud.attack.rifle.light",
+      "text": "Hold to fire rifle rounds for {0} damage each."
+    },
+    {
+      "key": "hud.attack.shotgun.special",
+      "text": "Hold to repeatedly fire the underbarrel shotgun: {0} pellets for {1} damage each."
+    },
+    {
+      "key": "hud.attack.magnetic.light",
+      "text": "Hold to fire electromagnetic rounds for {0} damage each. Each shot pushes you back {1}m."
+    },
+    {
+      "key": "hud.attack.magnetic.special",
+      "text": "Charge up to {0}s to strike a single aimed target for {1}-{2} damage, within {3}m."
+    },
+    {
+      "key": "hud.attack.staff.light",
+      "text": "Fire a gently homing orb for {0} damage."
+    },
+    {
+      "key": "hud.attack.staff.special",
+      "text": "Fire {0} homing orbs in a spread, each dealing {1} damage."
+    },
+    {
+      "key": "hud.attack.lightning.light",
+      "text": "Zap a target for {0} damage within {1}m. A {2}% chance strikes up to {3} other enemies for {4} damage each."
+    },
+    {
+      "key": "hud.attack.lightning.special",
+      "text": "Place a turret lasting {0}s. It deals {1} damage every {2}s to up to {3} targets per volley."
+    },
+    {
+      "key": "hud.attack.dark.light",
+      "text": "Charge to release {0}-{1} homing orbs for {2}-{3} damage each. At {4}s charge, also fire a large orb for up to {5} damage with {6}m blast radius."
+    },
+    {
+      "key": "hud.attack.dark.special",
+      "text": "Fire a large homing orb for {0} damage with {1}m blast radius."
+    },
+    {
+      "key": "hud.attack.holy.light",
+      "text": "Fire homing light for {0} damage and an extra holy strike for {1} damage. Magazine: {2} shots; reload: {3}s."
+    },
+    {
+      "key": "hud.attack.holy.special",
+      "text": "Charge for {0}s to place a holy circle lasting {1}s. It fires {4} seeking orbs through obstacles every {3}s, each dealing {2} damage."
+    },
+    {
+      "key": "hud.attack.chip.light",
+      "text": "Throw a randomly colored spinning chip for {0} damage."
+    },
+    {
+      "key": "hud.attack.chip.special",
+      "text": "Throw a giant spinning chip lasting {0}s at its landing point. It hits within {1}m for {2} damage every {3}s."
+    },
+    {
+      "key": "hud.attack.vampiric.light",
+      "text": "Pay {0} HP to throw a chip for {1} damage. It hits up to {2} enemies, healing {3} HP per damaging hit."
+    },
+    {
+      "key": "hud.attack.vampiric.special",
+      "text": "Hold for {0}s and pay {1} HP to sign a contract: +{2}% chip damage per stack, up to {3} stacks. Current stacks: {4}."
+    },
+    {
+      "key": "hud.attack.cardsharp.light",
+      "text": "Fire a chip for {0} damage and record its last hit damage."
+    },
+    {
+      "key": "hud.attack.cardsharp.special",
+      "text": "Store {0}%-{1}% of the last hit as bonus damage for your next attack. Rolls of at least {2}% show Double! above your head."
+    },
+    {
+      "key": "hud.attack.allin.light",
+      "text": "Fire {0} chips in a rapid spread. Each rolls {1}-{2} damage independently."
+    },
+    {
+      "key": "hud.attack.allin.special",
+      "text": "Charge up to {0}s to scatter {1}-{2} chips around you for {3}-{4} damage each. Full charge spends all remaining Energy. The barrage continues after switching weapons."
+    },
+    {
+      "key": "hud.attack.orb.light",
+      "text": "Hold to spray flames for {0} damage within {1}m. Magazine: {2} attacks; reload: {3}s."
+    },
+    {
+      "key": "hud.attack.orb.special",
+      "text": "Sweep flames for {0} damage within {1}m."
+    },
+    {
+      "key": "hud.attack.dragon.light",
+      "text": "Launch a meteor for {0} damage with {1}m blast radius."
+    },
+    {
+      "key": "hud.attack.dragon.special",
+      "text": "Launch an empowered meteor for {0} damage with {1}m blast radius."
+    },
+    {
+      "key": "hud.attack.cerberus.light",
+      "text": "Hold to saw enemies for {0} damage within {1}m. On release, fire {2} fireballs for {3} damage each."
+    },
+    {
+      "key": "hud.attack.cerberus.special",
+      "text": "Sweep with the hellhound for {0} damage within {1}m."
+    },
+    {
+      "key": "hud.attack.companion",
+      "text": "While stowed, {3} companion(s) attack for {0} damage every {1}s; Energy: {2} per volley."
+    },
+    {
+      "key": "dev.reset",
+      "text": "Full Game Reset"
+    },
+    {
+      "key": "dev.onehit.off",
+      "text": "One-Hit Kill: OFF"
+    },
+    {
+      "key": "dev.onehit.on",
+      "text": "One-Hit Kill: ON (9999)"
+    },
+    {
+      "key": "dev.reset.help",
+      "text": "Full Game Reset clears the current run and ALL saved progress immediately."
+    },
+    {
+      "key": "node.event.short",
+      "text": "Event"
+    },
+    {
+      "key": "node.shop.short",
+      "text": "Shop"
+    },
+    {
+      "key": "node.boss.short",
+      "text": "Boss"
+    },
+    {
+      "key": "exit.interact",
+      "text": "[E] Leave Level"
+    },
+    {
+      "key": "gacha.interact",
+      "text": "[E] Use Gacha Machine"
+    },
+    {
+      "key": "gacha.take",
+      "text": "[E] Take {0}"
+    }
+  ]
+}

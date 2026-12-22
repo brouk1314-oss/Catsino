@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79a9251c325503f8574799fb0a043e1, type: 3}
+  m_Name: CasinoDungeonSettings
+  m_EditorClassIdentifier: 
+  minimumCombatRooms: 1
+  maximumCombatRooms: 2
+  minimumRoomScale: 0.85
+  maximumRoomScale: 1.1
+  roomSize: {x: 34, y: 24}
+  cellSpacing: {x: 44, y: 34}
+  corridorWidth: 4.5
+  wallHeight: 1
+  floor: {r: 0.19, g: 0.1, b: 0.23, a: 1}
+  wall: {r: 0.1, g: 0.08, b: 0.15, a: 1}
+  exitRoomPrefab: {fileID: 6155799522859318799, guid: 12a8df861f764ba4c97807e96e9e727b, type: 3}
