@@ -27,7 +27,7 @@ public static class CasinoWallReplacement
             File.WriteAllText(Folder+"/model.txt",AssetDatabase.GetAssetPath(model)+"\nNative size: "+bounds.size+"\nMaterials:\n"+string.Join("\n",Materials(model).Keys));
             if(command=="apply")Apply(model);
             else if(command=="verify")Verify(model);
-            else if(command=="restore")EditorSceneManager.OpenScene("Assets/Scenes/RoomWorkshop.unity");
+            else if(command=="restore")EditorSceneManager.OpenScene(CasinoWorkshopScenePaths.Room);
         }
         catch(Exception error){File.WriteAllText(Folder+"/failure.result",error.ToString());Debug.LogException(error);}
     }

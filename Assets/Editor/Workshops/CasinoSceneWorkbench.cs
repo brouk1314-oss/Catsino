@@ -11,7 +11,8 @@ using Object = UnityEngine.Object;
 // Editor-only facade over the existing authoring and publishing workflow.
 public sealed class CasinoSceneWorkbench : EditorWindow
 {
-    const string RoomScene="Assets/Scenes/RoomWorkshop.unity", CorridorScene="Assets/Scenes/CorridorWorkshop.unity";
+    static string RoomScene=>CasinoWorkshopScenePaths.Room;
+    static string CorridorScene=>CasinoWorkshopScenePaths.Corridor;
     const string VisualName="工作台替换模型";
     static readonly string[] Categories={"全部","结构","战斗布局","陈设","局部光影"};
     string librarySearch="",objectSearch="",assetSearch="",message="选择房间或走廊开始编辑。保存草稿不会发布。";

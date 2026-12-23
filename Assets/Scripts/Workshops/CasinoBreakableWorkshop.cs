@@ -119,6 +119,7 @@ public sealed class CasinoBreakableWorkshop : MonoBehaviour
         var oldFont=GUI.skin.font;GUI.skin.font=chineseFont?chineseFont:fallbackFont;
         GUILayout.BeginArea(new Rect(12,12,310,Mathf.Min(Screen.height-24,590)),GUI.skin.box);
         GUILayout.Label("破碎物件测试工作台");
+        if(current)GUILayout.Label($"击打次数：{current.HitCount} / {current.hitsToBreak}");
         GUILayout.Label("当前测试："+SelectedDisplayName);
         GUILayout.Label(testPrefabs==null||testPrefabs.Length==0?"0 / 0":(selectedIndex+1)+" / "+testPrefabs.Length);
         GUILayout.Label("单独选择测试物件：");
@@ -139,7 +140,7 @@ public sealed class CasinoBreakableWorkshop : MonoBehaviour
         GUILayout.Space(8);
         GUILayout.Space(8);overrideSeverity=GUILayout.Toggle(overrideSeverity,"覆盖破碎强度（仅测试）");
         if(overrideSeverity){GUILayout.Label("破碎强度："+testSeverity.ToString("0.00"));testSeverity=GUILayout.HorizontalSlider(testSeverity,.25f,4f);if(current&&!current.IsBroken)current.severity=testSeverity;}
-        GUILayout.Label("鼠标左键：击碎模型 | 右键：旋转视角");
+        GUILayout.Label("鼠标左键：击打模型 | 右键：旋转视角");
         GUILayout.Label("滚轮：缩放 | Tab：切换物件");
         GUILayout.EndArea();GUI.skin.font=oldFont;
     }

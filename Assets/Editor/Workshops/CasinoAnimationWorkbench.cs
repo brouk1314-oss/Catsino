@@ -6,7 +6,7 @@ using System.Linq;
 
 public sealed class CasinoAnimationWorkbench : EditorWindow
 {
-    const string ScenePath="Assets/Scenes/AnimationWorkshop.unity";
+    static string ScenePath=>CasinoWorkshopScenePaths.Animation;
     GameObject model;
     Animator animator;
     AnimationClip[] clips;

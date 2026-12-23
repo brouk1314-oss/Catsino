@@ -55,7 +55,7 @@ public sealed class CasinoBreakableWorkshopInspector : Editor
 
 public static class CasinoBreakableWorkshopBuilder
 {
-    public const string ScenePath = "Assets/Scenes/BreakableWorkshop.unity";
+    public static string ScenePath => CasinoWorkshopScenePaths.Breakable;
     const string PropFolder = "Assets/CasinoDungeon/Obstacles";
     const string ArtFolder = "Assets/CasinoDungeon/BreakableWorkshop";
 

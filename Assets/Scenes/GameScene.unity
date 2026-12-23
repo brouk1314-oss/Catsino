@@ -11496,14 +11496,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 852127163}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.3420201, y: 0, z: 0, w: 0.9396927}
+  m_LocalRotation: {x: 0.32556805, y: 0, z: 0, w: 0.9455186}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1531167802}
   m_Father: {fileID: 1426698012}
-  m_LocalEulerAnglesHint: {x: 40, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 38, y: 0, z: 0}
 --- !u!23 &852127165
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -12170,7 +12170,7 @@ Transform:
   m_GameObject: {fileID: 1531167801}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000059604645, y: 0.000000025456776, z: -0.00000001719425, w: 1}
-  m_LocalPosition: {x: -0.0000019073486, y: 0, z: -50}
+  m_LocalPosition: {x: 0, y: 0, z: -50}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12183,15 +12183,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1531167801}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 50d4523383c94dba9176a63212452618, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasinoCameraFraming
   followTargetHeight: 0
   explorationSize: 6
-  combatSize: 5
-  zoomDuration: 1
+  combatSize: 5.5
+  zoomDuration: 0.5
   focusOffset: {x: 0, y: 0, z: 0}
   orbitAngles: {x: 40, y: 45, z: 0}
   cameraDistance: 50
@@ -12203,7 +12203,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1531167801}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name: 

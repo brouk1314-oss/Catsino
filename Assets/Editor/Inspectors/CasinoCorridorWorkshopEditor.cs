@@ -8,7 +8,7 @@ using UnityEngine;
 
 public sealed class CasinoCorridorWorkshopWindow : EditorWindow
 {
-    public const string ScenePath = "Assets/Scenes/CorridorWorkshop.unity";
+    public static string ScenePath => CasinoWorkshopScenePaths.Corridor;
     public static CasinoCorridorWorkshop Workshop => UnityEngine.Object.FindFirstObjectByType<CasinoCorridorWorkshop>();
     string message = "编辑「走廊原稿」，在「拼接预览」查看整段效果；试走不需要发布。";
     bool failed;

@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 
 public sealed class CasinoRoomWorkshopWindow : EditorWindow
 {
-    internal const string ScenePath = "Assets/Scenes/RoomWorkshop.unity";
+    internal static string ScenePath => CasinoWorkshopScenePaths.Room;
     internal const string PoolFolder = "Assets/Resources/CasinoRooms";
     string report = "先往「房间内容（把物件放这里）」里添加物件，再校验、保存并加入房间库。";
     Vector2 scroll;

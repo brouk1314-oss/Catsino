@@ -9,7 +9,8 @@ public sealed partial class CasinoPrototype
     CasinoDungeonMinimap dungeonMap;
     int dungeonRoom=-1,dungeonCombatRoom=-1;
     bool dungeonElite;
-    readonly System.Collections.Generic.List<GameObject> dungeonDoors=new System.Collections.Generic.List<GameObject>();
+    CasinoDoorWorkshop doorSettings;
+    readonly System.Collections.Generic.List<CasinoDoorView> dungeonDoors=new System.Collections.Generic.List<CasinoDoorView>();
     Vector3 CombatCenter => dungeon!=null&&dungeonCombatRoom>=0?dungeon.rooms[dungeonCombatRoom].Center:Vector3.zero;
 
     void ResetDungeonState()
@@ -30,6 +31,9 @@ public sealed partial class CasinoPrototype
         dungeon=CasinoDungeonGraph.Generate(Random.Range(0,int.MaxValue),type==CasinoRouteMap.RoomType.Shop?CasinoDungeonGraph.Kind.Shop:
             type==CasinoRouteMap.RoomType.Event?CasinoDungeonGraph.Kind.Event:CasinoDungeonGraph.Kind.Combat,type==CasinoRouteMap.RoomType.Boss,dungeonSettings,
             null);
+        dungeonDoors.Clear();
+        doorSettings=Resources.Load<CasinoDoorWorkshop>("CasinoDoorWorkshop");
+        if(!doorSettings)doorSettings=ScriptableObject.CreateInstance<CasinoDoorWorkshop>();
         BuildDungeonGeometry();dungeonRoom=0;phase=Phase.Explore;boss=false;
         BuildCat(dungeon.rooms[0].Center);PlayerStats.RefillDash();
         if(choiceCanvas)dungeonMap=choiceCanvas.GetComponentInChildren<CasinoDungeonMinimap>(true);
@@ -80,6 +84,23 @@ public sealed partial class CasinoPrototype
             foreach(var direction in new[]{Vector2Int.up,Vector2Int.down,Vector2Int.left,Vector2Int.right})
             {
                 bool opening=dungeon.links.Exists(l=>(l.a==i&&dungeon.rooms[l.b].cell-room.cell==direction)||(l.b==i&&dungeon.rooms[l.a].cell-room.cell==direction));
+                if(opening)
+                {
+                    var profile=doorSettings.For(room.kind);
+                    bool battle=room.kind==CasinoDungeonGraph.Kind.Combat||room.kind==CasinoDungeonGraph.Kind.Boss;
+                    if(battle||profile.frame||profile.ornament)
+                    {
+                        var gate=new GameObject("Door "+direction).AddComponent<CasinoDoorView>();
+                        gate.transform.SetParent(group,false);
+                        gate.transform.position=room.Center+new Vector3(direction.x*room.bounds.width*.5f,profile.height*.5f,direction.y*room.bounds.height*.5f);
+                        gate.transform.rotation=Quaternion.LookRotation(new Vector3(direction.x,0,direction.y));
+                        var fallback=art&&art.environmentStyle?art.environmentStyle.Module("Combat Door - Locked"):null;
+                        if(!fallback&&art)fallback=art.combatDoor;
+                        gate.Build(profile,dungeonSettings.corridorWidth,battle?fallback:null);
+                        gate.room=i;
+                        dungeonDoors.Add(gate);
+                    }
+                }
                 if (shell && shell.FindSide(direction) != null)
                 {
                     shell.SetConnected(direction, opening);
@@ -158,7 +179,7 @@ public sealed partial class CasinoPrototype
             if(!inner.Contains(new Vector2(cat.position.x,cat.position.z)))continue;
             dungeonRoom=i;if(dungeonMap)dungeonMap.SetMap(dungeon,i);
             if(!room.cleared&&(room.kind==CasinoDungeonGraph.Kind.Combat||room.kind==CasinoDungeonGraph.Kind.Boss)&&
-                (room.kind!=CasinoDungeonGraph.Kind.Boss||Vector3.Distance(cat.position,room.Center)<6))StartDungeonCombat(i);
+                doorSettings.For(room.kind).CanStart(inner,cat.position,room.Center,room.kind==CasinoDungeonGraph.Kind.Boss))StartDungeonCombat(i);
             else if(room.kind==CasinoDungeonGraph.Kind.Exit)
                 UpdateExitInteraction(Keyboard.current!=null&&Keyboard.current.eKey.wasPressedThisFrame);
             else if(room.kind==CasinoDungeonGraph.Kind.Shop)
@@ -180,8 +201,8 @@ public sealed partial class CasinoPrototype
         boss=room.kind==CasinoDungeonGraph.Kind.Boss;eliteRoom=dungeonElite;
         PrepareDeveloperRoomRule(boss);phase=Phase.Fight;
         ClearEncounterObjects();ResetWeaponRoom();ResetRoomRules();
-        lastHurt=Time.time;hurtUntil=rageUntil=dashLeft=charge=sigilTime=rageDamage=0;shield=false;
-        PlayerStats.RefillDash();cat.position=Clamp(cat.position);
+        lastHurt=Time.time;hurtUntil=rageUntil=charge=sigilTime=rageDamage=0;shield=false;
+        PlayerStats.RefillDash();
         InitializeRuleVisuals();
         // Reuse each module's editable enemy spawn markers in world coordinates.
         roomSpawnPositions.Clear();
@@ -195,14 +216,7 @@ public sealed partial class CasinoPrototype
             int count=Mathf.Max(1,encounter?.enemyCount??3)+Mathf.Max(0,balance.globalEnemyCountBonus)+(eliteRoom?Mathf.Max(0,encounter?.extraEnemies??2):0);
             for(int j=0;j<count;j++)Spawn(SelectFloorEnemy(encounter,j),EnemySpawn(j,count));
         }
-        foreach(var link in dungeon.links)
-        {
-            int other=link.a==index?link.b:link.b==index?link.a:-1;if(other<0)continue;
-            Vector3 direction=(dungeon.rooms[other].Center-room.Center).normalized;
-            bool horizontal=Mathf.Abs(direction.z)>.5f;
-            Vector3 position=room.Center+new Vector3(direction.x*room.bounds.width*.5f,1,direction.z*room.bounds.height*.5f);
-            dungeonDoors.Add(DungeonArtBox("Combat Door - Locked",position,horizontal?new Vector3(dungeonSettings.corridorWidth,2,.5f):new Vector3(.5f,2,dungeonSettings.corridorWidth),Red,actors).gameObject);
-        }
+        foreach(var door in dungeonDoors)if(door&&door.room==index)door.SetLocked(true);
     }
     void ClearEncounterObjects()
     {
@@ -230,7 +244,7 @@ public sealed partial class CasinoPrototype
     }
     void ResumeDungeon()
     {
-        foreach(var door in dungeonDoors)if(door)Destroy(door);dungeonDoors.Clear();
+        foreach(var door in dungeonDoors)if(door&&door.room==dungeonCombatRoom)door.SetLocked(false);
         ClearEncounterObjects();boss=false;ResetWeaponRoom();dungeonCombatRoom=-1;phase=Phase.Explore;
     }
     void CompleteDungeonLevel()

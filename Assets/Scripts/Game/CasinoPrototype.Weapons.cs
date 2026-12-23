@@ -188,7 +188,7 @@ public sealed partial class CasinoPrototype
             return;
         }
         if (special && w.variant < 0 || !special && charge > config.chargedLungeThreshold && (w.variant == 1 || w.variant == 2))
-            cat.position = CasinoRoomCollision.Move(cat.position, LimitPlayer(cat.position + cat.forward * config.lungeDistance));
+            cat.position = MovePlayerThroughMap(cat.position, cat.position + cat.forward * config.lungeDistance);
 
         if (w.variant == 0) Slash(config.longSwordRange, damage, false);
         else if (special && w.variant == 2) Slash(config.gunbladeSpecialRange, damage, false, config.gunbladePush);
@@ -205,7 +205,7 @@ public sealed partial class CasinoPrototype
             if (target != null) Strike(target, damage * (config.magneticChargeMultiplier + Mathf.Min(specialCharge, config.chargeTime)));
             return;
         }
-        if (Is(w, 1, 2)) cat.position = CasinoRoomCollision.Move(cat.position, LimitPlayer(cat.position - cat.forward * config.recoil));
+        if (Is(w, 1, 2)) cat.position = MovePlayerThroughMap(cat.position, cat.position - cat.forward * config.recoil);
         int count = Is(w, 1, 0) ? (Random.value < config.scatterChance ? config.scatterCount : 1) : special ? config.scatterCount : 1;
         Spread(count, config.gunProjectileSpeed, damage);
     }
@@ -543,6 +543,22 @@ public sealed partial class CasinoPrototype
         flight.target = flight.hits.Count < config.shieldTargets
             ? Nearest(flight.body.position, config.shieldBounceRange, flight.hits) : null;
         return false;
+    }
+
+    Vector3 MovePlayerThroughMap(Vector3 from, Vector3 target)
+    {
+        if(dungeon==null)return CasinoRoomCollision.Move(from,LimitPlayer(target));
+        int count=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(from,target)/.25f));
+        Vector3 step=(target-from)/count;
+        for(int i=0;i<count;i++)
+        {
+            Vector3 next=CasinoRoomCollision.Move(from,dungeon.Clamp(from+step));
+            if(dungeonCombatRoom>=0)
+                foreach(var gate in dungeonDoors)
+                    if(gate && gate.room==dungeonCombatRoom)next=gate.SweepExit(from,next);
+            from=dungeon.Clamp(next);
+        }
+        return from;
     }
 
     Vector3 LimitPlayer(Vector3 position) => boss ? CombatCenter + Vector3.ClampMagnitude(Clamp(position) - CombatCenter, 6.25f) : Clamp(position);

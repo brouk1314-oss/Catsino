@@ -725,7 +725,7 @@ public sealed partial class CasinoPrototype : MonoBehaviour
         if (Time.time < dashBoostUntil) walk *= 1 + balance.postDashSpeedBonus;
         Vector3 previous = cat.position;
         bool dashing = dashLeft > 0;
-        cat.position = CasinoRoomCollision.Move(previous, LimitPlayer(previous + (dashing ? dashDirection * balance.dashSpeed : move * walk) * dt));
+        cat.position = MovePlayerThroughMap(previous, previous + (dashing ? dashDirection * balance.dashSpeed : move * walk) * dt);
         if (dashing && ActiveRule == 2) PierceDash(previous, cat.position);
         UpdateBuildInput(keys, move == Vector3.zero);
         if (mouse != null && !dashing && !multiHandActive &&
@@ -1011,7 +1011,8 @@ public sealed partial class CasinoPrototype : MonoBehaviour
             shot.body.position += shot.velocity * dt;
             Vector3 pos = shot.body.position;
             shot.life -= dt;
-            bool hitCover = !shot.ignoreObstacles && CasinoRoomCollision.ClipShot(previous, ref pos, shot.hostile);
+            CasinoBreakable directProp=null;
+            bool hitCover = !shot.ignoreObstacles && CasinoRoomCollision.ClipShot(previous, ref pos, shot.hostile,out directProp);
             shot.body.position = pos;
             bool remove = hitCover || shot.life <= 0 || (dungeon != null ? !dungeon.Contains(pos) :
                 Mathf.Abs(pos.x) > 10.5f * ArenaScale || Mathf.Abs(pos.z) > 7.5f * ArenaScale);
@@ -1039,7 +1040,7 @@ public sealed partial class CasinoPrototype : MonoBehaviour
                 if (remove && shot.blast > 0)
                 {
                     Flash(pos, shot.blast * 2, Gold, .18f);
-                    CasinoBreakable.HitArea(pos,shot.blast);
+                    CasinoBreakable.HitArea(pos,shot.blast,directProp);
                     pos.y = 0;
                     for (int j = enemies.Count - 1; j >= 0; j--)
                         if (Vector3.Distance(enemies[j].body.position, pos) < shot.blast)

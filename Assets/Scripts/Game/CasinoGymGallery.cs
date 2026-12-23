@@ -104,8 +104,9 @@ public sealed class CasinoGymGallery : MonoBehaviour
         var t=i.obj.transform;
         switch(i.mode){
             case Mode.Break:
-                if(i.count++>0)ResetItem(i);
-                else i.obj.GetComponentInChildren<CasinoBreakable>().Break(t.position+Vector3.up*.5f,(i.pos-player.position).normalized);
+                var prop=i.obj.GetComponentInChildren<CasinoBreakable>();
+                if(!prop||prop.IsBroken)ResetItem(i);
+                else prop.Break(t.position+Vector3.up*.5f,(i.pos-player.position).normalized);
                 break;
             case Mode.Door:t.position=i.pos+Vector3.up*(++i.count%2==1?-1.6f:1.52f);break;
             case Mode.Machine:

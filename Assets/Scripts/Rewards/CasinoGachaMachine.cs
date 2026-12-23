@@ -67,9 +67,7 @@ public sealed class CasinoGachaMachine : MonoBehaviour
     public bool Activate(Sprite[] weaponIcons,Color[] weaponColors,Camera camera)
     {
         if(CurrentState!=State.Ready||!orbPrefab)return false;
-        icons=weaponIcons;colors=weaponColors;cameraView=camera;elapsed=0;CurrentState=State.Shaking;
-        if (gameObject.scene.name == "Gym") { var animator=machineVisual?machineVisual.GetComponentInChildren<Animator>():null; if(animator && animator.HasState(0,Animator.StringToHash("Base Layer.Draw"))) animator.Play("Draw",0,0); }
-        return true;
+        icons=weaponIcons;colors=weaponColors;cameraView=camera;elapsed=0;CurrentState=State.Shaking;return true;
     }
     void Update(){if(Application.isPlaying)Advance(Time.deltaTime);else ApplyGlow();}
     public void Advance(float dt)

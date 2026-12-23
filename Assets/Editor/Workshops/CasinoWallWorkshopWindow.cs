@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 
 public sealed class CasinoWallWorkshopWindow : EditorWindow
 {
-    public const string Path = "Assets/Scenes/WallWorkshop.unity";
+    public static string Path => CasinoWorkshopScenePaths.Wall;
     const string Decor = "墙体工作台装饰";
     Vector2 scroll;
 
@@ -182,8 +182,8 @@ public sealed class CasinoWallWorkshopWindow : EditorWindow
                 float extent=(x?t.localScale.x:t.localScale.z)*.5f;
                 float outer=axis+Mathf.Sign(axis)*(extent-w.wallOverlap);
                 var dims=shell.GetComponent<CasinoRoomLayout>().Dimensions;
-                corners.Add(new Vector3(Mathf.Sign(x?outer:fixedAxis)*(dims.x*.5f-w.pillarWidth*.5f),0,
-                    Mathf.Sign(x?fixedAxis:outer)*(dims.y*.5f-w.pillarDepth*.5f)));
+                corners.Add(new Vector3(Mathf.Sign(x?outer:fixedAxis)*(dims.x*.5f),0,
+                    Mathf.Sign(x?fixedAxis:outer)*(dims.y*.5f)));
             }
         }
         foreach(var p in corners)
@@ -286,7 +286,7 @@ public sealed class CasinoWallWorkshopWindow : EditorWindow
                 float total = alongX ? shell.GetComponent<CasinoRoomLayout>().Dimensions.x :
                     shell.GetComponent<CasinoRoomLayout>().Dimensions.y;
                 float opening = alongX ? door.localScale.x : door.localScale.z;
-                float authoredLength = (total - opening) * .5f - w.pillarWidth * .5f - 2f * w.wallOverlap;
+                float authoredLength = (total - opening) * .5f - w.pillarWidth * .5f - w.wallOverlap;
                 if (alongX) s.x = authoredLength;
                 else s.z = authoredLength;
             }

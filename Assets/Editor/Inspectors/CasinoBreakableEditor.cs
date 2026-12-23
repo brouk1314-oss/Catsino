@@ -5,11 +5,15 @@ using UnityEngine;
 [CustomEditor(typeof(CasinoBreakable))]
 public sealed class CasinoBreakableInspector : Editor
 {
+    readonly System.Collections.Generic.HashSet<string> editedFields = new System.Collections.Generic.HashSet<string>();
     SerializedProperty Field(string name) { return serializedObject.FindProperty(name); }
     void Draw(string name, string label, string hint = null)
     {
         var field=Field(name);
-        if(field!=null)EditorGUILayout.PropertyField(field,new GUIContent(label,hint));
+        if(field==null)return;
+        EditorGUI.BeginChangeCheck();
+        EditorGUILayout.PropertyField(field,new GUIContent(label,hint));
+        if(EditorGUI.EndChangeCheck())editedFields.Add(name);
     }
     public override void OnInspectorGUI()
     {
@@ -40,7 +44,7 @@ public sealed class CasinoBreakableInspector : Editor
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("交互与资源",EditorStyles.boldLabel);
         Draw("blockMovement","阻挡移动");
-        Draw("enemyShotsCanBreak","敌人射弹可击碎");
+        Draw("hitsToBreak","击打次数","玩家命中达到此次数才会破碎，默认一次。");
         EditorGUI.BeginDisabledGroup(true);
         Draw("fragmentPrefab","自定义碎块预制体（已停用）","碎片现在统一生成为立方体，保留旧引用供以后使用");
         EditorGUI.EndDisabledGroup();
@@ -49,11 +53,13 @@ public sealed class CasinoBreakableInspector : Editor
         EditorGUILayout.Space();
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("批量同步当前数值", EditorStyles.boldLabel);
-        EditorGUILayout.HelpBox("以当前选中的 CasinoBreakable 数值和开关为准，保存为新组件默认值，并同步到所有破碎预制体和场景物件。各物件的材质列表、模型根节点和碎块预制体保持原样。", MessageType.Info);
+        EditorGUILayout.HelpBox("只同步本次在此面板修改过的数值和开关；未修改的字段保留各预制体与场景物件原值。", MessageType.Info);
+        EditorGUILayout.LabelField("待应用字段："+editedFields.Count);
         if (NineStudio.PublishButton("数值应用到所有预制体"))
         {
             var source = target as CasinoBreakable;
-            string result = CasinoBreakableDefaultsBatch.ApplyCurrentValuesToAll(source);
+            string result = CasinoBreakableDefaultsBatch.ApplyCurrentValuesToAll(source, editedFields);
+            if(editedFields.Count>0)editedFields.Clear();
             Debug.Log(result);
             EditorUtility.DisplayDialog("批量同步完成", result, "确定");
             serializedObject.Update();
@@ -82,11 +88,12 @@ public static class CasinoBreakableDefaultsBatch
                 (field.IsPublic || System.Attribute.IsDefined(field, typeof(SerializeField))))
             .ToArray();
 
-    public static int CopyValues(CasinoBreakable defaults, CasinoBreakable target)
+    public static int CopyValues(CasinoBreakable defaults, CasinoBreakable target, System.Collections.Generic.ISet<string> fields = null)
     {
         int changed = 0;
         foreach (var field in ValueFields)
         {
+            if(fields!=null&&!fields.Contains(field.Name))continue;
             var value = field.GetValue(defaults);
             if (object.Equals(value, field.GetValue(target))) continue;
             field.SetValue(target, value);
@@ -96,7 +103,7 @@ public static class CasinoBreakableDefaultsBatch
         return changed;
     }
 
-public static string ApplyToPrefabs(CasinoBreakable source)
+public static string ApplyToPrefabs(CasinoBreakable source, System.Collections.Generic.ISet<string> fields)
     {
         if (!source) return "没有可同步的数值。";
         int inspected = 0, changedPrefabs = 0, changedComponents = 0, failed = 0;
@@ -118,7 +125,7 @@ public static string ApplyToPrefabs(CasinoBreakable source)
                     root = PrefabUtility.LoadPrefabContents(path);
                     int changed = 0;
                     foreach (var component in root.GetComponentsInChildren<CasinoBreakable>(true))
-                        if (CopyValues(source, component) > 0) { changed++; changedComponents++; }
+                        if (CopyValues(source, component, fields) > 0) { changed++; changedComponents++; }
                     if (changed > 0)
                     {
                         PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -144,7 +151,7 @@ public static string ApplyToPrefabs(CasinoBreakable source)
             " 个中的 " + changedComponents + " 个组件，失败 " + failed + " 个。";
     }
 
-public static string ApplyToScenes(CasinoBreakable source)
+public static string ApplyToScenes(CasinoBreakable source, System.Collections.Generic.ISet<string> fields)
     {
         int inspected = 0, changedScenes = 0, changedComponents = 0, failed = 0, unsaved = 0;
         var guids = AssetDatabase.FindAssets("t:Scene", new[] { "Assets" });
@@ -167,7 +174,7 @@ public static string ApplyToScenes(CasinoBreakable source)
                     foreach (var component in root.GetComponentsInChildren<CasinoBreakable>(true))
                     {
                         Undo.RecordObject(component, "同步破碎组件当前数值");
-                        if (CopyValues(source, component) == 0) continue;
+                        if (CopyValues(source, component, fields) == 0) continue;
                         if (PrefabUtility.IsPartOfPrefabInstance(component))
                             PrefabUtility.RecordPrefabInstancePropertyModifications(component);
                         changed++;
@@ -199,20 +206,27 @@ public static string ApplyToScenes(CasinoBreakable source)
 
 
 
-public static string ApplyCurrentValuesToAll(CasinoBreakable source)
+public static string ApplyCurrentValuesToAll(CasinoBreakable source, System.Collections.Generic.ISet<string> fields)
     {
         if (!source) return "未选中可破碎物件组件。";
+        if(fields==null||fields.Count==0)return "没有在此面板修改的数值，未应用任何更改。";
         var templateObject = new GameObject("CasinoBreakable Defaults");
         try
         {
             var snapshot = templateObject.AddComponent<CasinoBreakable>();
-            CopyValues(source, snapshot);
+            CopyValues(source, snapshot, fields);
             const string folder = "Assets/Resources";
             if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets", "Resources");
             const string presetPath = "Assets/Resources/CasinoBreakableDefaults.prefab";
+            var existing=AssetDatabase.LoadAssetAtPath<GameObject>(presetPath);
+            if(existing){
+                var existingBreakable=existing.GetComponent<CasinoBreakable>();
+                if(existingBreakable)CopyValues(existingBreakable,snapshot);
+                CopyValues(source,snapshot,fields);
+            }
             PrefabUtility.SaveAsPrefabAsset(templateObject, presetPath);
-            string prefabs = ApplyToPrefabs(snapshot);
-            string scenes = ApplyToScenes(snapshot);
+            string prefabs = ApplyToPrefabs(snapshot,fields);
+            string scenes = ApplyToScenes(snapshot,fields);
             AssetDatabase.SaveAssets();
             return "已将当前数值保存为新组件默认值。" + prefabs + scenes;
         }

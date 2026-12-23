@@ -66,6 +66,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e516d41449fbc1849b843ee47622d78e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CasinoBreakable
+  hitsToBreak: 1
   severity: 1
   fragmentsPerSquareUnit: 0.8
   minimumFragments: 16
@@ -84,10 +85,9 @@ MonoBehaviour:
   fragmentTextureCenter: {x: 1, y: 1}
   fragmentTextureDirectionMin: 0
   fragmentTextureDirectionMax: 360
-  fragmentLifetime: 1
+  fragmentLifetime: 2
   fadeTime: 0.4
   bounce: 0.5
   blockMovement: 1
-  enemyShotsCanBreak: 1
   fragmentPrefab: {fileID: 0}
   visualRoot: {fileID: 0}

@@ -17,6 +17,11 @@ public sealed class CasinoCameraFraming : MonoBehaviour
     float zoomFrom;
     float zoomElapsed;
     bool lastOrthographic;
+    Vector3 lastFollowPosition;
+    bool hasFollowPosition;
+    float lastExplorationSize;
+    float lastCombatSize;
+    float lastZoomScale;
     public Vector3 focusOffset;
     public Vector3 orbitAngles;
     [Min(.1f)] public float cameraDistance;
@@ -29,12 +34,22 @@ public sealed class CasinoCameraFraming : MonoBehaviour
         cameraDistance = Mathf.Max(1f, Vector3.Distance(transform.position, Vector3.up * followTargetHeight));
     }
 
-    internal void Follow(Vector3 position)
+internal void Follow(Vector3 position)
     {
-        InitializePose();
-        var rotation = Quaternion.Euler(orbitAngles);
-        var focus = position + Vector3.up * followTargetHeight + focusOffset;
-        transform.SetPositionAndRotation(focus - rotation * Vector3.forward * cameraDistance, rotation);
+        if (!hasFollowPosition)
+        {
+            lastFollowPosition = Vector3.zero;
+            hasFollowPosition = true;
+        }
+        Vector3 movement = position - lastFollowPosition;
+        lastFollowPosition = position;
+        Transform rig = transform.parent ? transform.parent : transform;
+        rig.position += movement;
+        var local = transform.localPosition;
+        if (Mathf.Abs(local.x) < .00001f) local.x = 0f;
+        if (Mathf.Abs(local.y) < .00001f) local.y = 0f;
+        if (Mathf.Abs(local.z) < .00001f) local.z = 0f;
+        transform.localPosition = local;
     }
 
 public void Preview(bool combat)
@@ -60,10 +75,11 @@ internal void ResetZoom()
         InitializePose();
         combatZoom = false;
         lastOrthographic = targetCamera.orthographic;
-        zoomFrom = ZoomValue(false, lastOrthographic);
+        lastExplorationSize = explorationSize;
+        lastCombatSize = combatSize;
+        lastZoomScale = zoomScale;
+        zoomFrom = lastOrthographic ? targetCamera.orthographicSize : targetCamera.fieldOfView;
         zoomElapsed = Mathf.Max(.01f, zoomDuration);
-        if (lastOrthographic) targetCamera.orthographicSize = zoomFrom;
-        else targetCamera.fieldOfView = zoomFrom;
     }
 
 internal void TickZoom(bool inCombatSequence, float unscaledDeltaTime)
@@ -71,22 +87,25 @@ internal void TickZoom(bool inCombatSequence, float unscaledDeltaTime)
         if (!targetCamera) targetCamera = GetComponent<Camera>();
         bool orthographic = targetCamera.orthographic;
         float duration = Mathf.Max(.01f, zoomDuration);
-        float destination = ZoomValue(inCombatSequence, orthographic);
-        if (inCombatSequence != combatZoom || orthographic != lastOrthographic)
+        bool settingsChanged = !Mathf.Approximately(lastExplorationSize, explorationSize) ||
+            !Mathf.Approximately(lastCombatSize, combatSize) || !Mathf.Approximately(lastZoomScale, zoomScale);
+        if (inCombatSequence != combatZoom || orthographic != lastOrthographic || settingsChanged)
         {
             combatZoom = inCombatSequence;
             lastOrthographic = orthographic;
+            lastExplorationSize = explorationSize;
+            lastCombatSize = combatSize;
+            lastZoomScale = zoomScale;
             zoomFrom = orthographic ? targetCamera.orthographicSize : targetCamera.fieldOfView;
             zoomElapsed = 0f;
         }
-        if (zoomElapsed < duration)
-        {
-            zoomElapsed = Mathf.Min(duration, zoomElapsed + Mathf.Max(0f, unscaledDeltaTime));
-            float t = zoomElapsed / duration;
-            destination = Mathf.Lerp(zoomFrom, destination, t * t * (3f - 2f * t));
-        }
-        if (orthographic) targetCamera.orthographicSize = destination;
-        else targetCamera.fieldOfView = destination;
+        if (zoomElapsed >= duration) return;
+        zoomElapsed = Mathf.Min(duration, zoomElapsed + Mathf.Max(0f, unscaledDeltaTime));
+        float t = zoomElapsed / duration;
+        float destination = ZoomValue(inCombatSequence, orthographic);
+        float value = Mathf.Lerp(zoomFrom, destination, t * t * (3f - 2f * t));
+        if (orthographic) targetCamera.orthographicSize = value;
+        else targetCamera.fieldOfView = value;
     }
 
 

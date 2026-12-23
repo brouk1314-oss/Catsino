@@ -36,8 +36,9 @@ public static class CasinoRoomCollision
         }
         return new Vector3(from.x,to.y,from.z);
     }
-    public static bool ClipShot(Vector3 from,ref Vector3 to,bool hostile)
+    public static bool ClipShot(Vector3 from,ref Vector3 to,bool hostile,out CasinoBreakable direct)
     {
+        direct=null;
         Vector3 delta=to-from;float distance=delta.magnitude;if(distance<.00001f)return false;
         bool blocked=false;float nearest=distance;UnityEngine.RaycastHit nearestHit=default;
         int count=Physics.SphereCastNonAlloc(from,.075f,delta/distance,Hits,distance,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
@@ -47,7 +48,7 @@ public static class CasinoRoomCollision
         if(blocked)
         {
             var breakable=nearestHit.collider?nearestHit.collider.GetComponentInParent<CasinoBreakable>():null;
-            if(breakable&&breakable.CanBeHit(hostile))breakable.Break(nearestHit.point,delta/distance);
+            if(breakable&&breakable.CanBeHit(hostile)){direct=breakable;breakable.Break(nearestHit.point,delta/distance);}
             to=from+delta/distance*Mathf.Max(0,nearest-.005f);
         }
         return blocked;

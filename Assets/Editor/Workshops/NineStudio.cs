@@ -14,7 +14,7 @@ internal static class NineStudio
         EditorPrefs.SetBool(Key+"Shortcut",Shortcut);
         UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
     }
-    static readonly string[] Names={"房间制作","走廊制作","破碎物件","UI 调试","页面改造","场景改造","美术资源","角色工作台","武器工作台","墙体工作台","动画工作台"};
+    static readonly string[] Names={"房间制作","走廊制作","破碎物件","UI 调试","页面改造","场景改造","美术资源","角色工作台","武器工作台","墙体工作台","动画工作台","门工作台"};
     static readonly System.Action[] Panels={
         ()=>CasinoRoomWorkshopWindow.ShowPanel(),
         ()=>CasinoCorridorWorkshopWindow.ShowPanel(),
@@ -26,7 +26,8 @@ internal static class NineStudio
         ()=>CasinoCharacterWorkbench.OpenWindow(),
         ()=>CasinoWeaponStudio.Open(),
         ()=>CasinoWallWorkshopWindow.Panel(),
-        ()=>CasinoAnimationWorkbench.OpenWindow()
+        ()=>CasinoAnimationWorkbench.OpenWindow(),
+        ()=>CasinoDoorWorkshopWindow.Open()
     };
     static readonly System.Action[] Stages={
         ()=>CasinoRoomWorkshopWindow.Open(),
@@ -36,9 +37,10 @@ internal static class NineStudio
         ()=>CasinoUiWorkshopEditor.Open(),
         ()=>CasinoCharacterWorkbench.OpenStage(),
         ()=>CasinoWeaponStudio.OpenStage(),
-        ()=>CasinoAnimationWorkbench.OpenStage()
+        ()=>CasinoAnimationWorkbench.OpenStage(),
+        ()=>CasinoDoorWorkshopWindow.OpenStage()
     };
-    static readonly string[] StageNames={@"房间",@"走廊",@"墙体",@"破碎物件",@"UI 与金币",@"角色",@"武器",@"动画"};
+    static readonly string[] StageNames={@"房间",@"走廊",@"墙体",@"破碎物件",@"UI 与金币",@"角色",@"武器",@"动画",@"门"};
     static readonly string[] ToolNames={@"美术配置",@"扭蛋机运行调参",@"适配当前走廊地板",@"补全扭蛋资源与武器图标",@"补全破碎工作台资源",@"导出缺失的共享 UI 预制体",@"房间工作流自检",@"验证小酒吧与魔法师",@"构建宣传录制程序"};
     static readonly System.Action[] Tools={
         ()=>CasinoArtMenu.Open(),
@@ -76,7 +78,7 @@ internal static class NineStudio
             else menu.AddItem(label,false,()=>OpenStage(index));
         }
     }
-    static readonly System.Type[] Icons={typeof(GameObject),typeof(Grid),typeof(MeshRenderer),typeof(Canvas),typeof(RectTransform),typeof(SceneAsset),typeof(Material),typeof(Animator),typeof(AnimationClip),typeof(BoxCollider),typeof(AnimationClip)};
+    static readonly System.Type[] Icons={typeof(GameObject),typeof(Grid),typeof(MeshRenderer),typeof(Canvas),typeof(RectTransform),typeof(SceneAsset),typeof(Material),typeof(Animator),typeof(AnimationClip),typeof(BoxCollider),typeof(AnimationClip),typeof(GameObject)};
     static readonly string[] Colors={"69D9B9","80BEFF","FFAA64","F598BF","BEA0FF","F6CF75","6CD5E3","9AD1FF","FFBA79","74D5DF","BDA4FF"};
     static Color Accent(int i){
         ColorUtility.TryParseHtmlString("#"+Colors[i],out var c);
@@ -88,11 +90,11 @@ internal static class NineStudio
     }
     public static void Menu(Rect r){
         var menu=new GenericMenu();
-        int[] order={0,1,9,2,5,7,8,3,4,6};
+        int[] order={0,1,9,11,2,5,7,8,3,4,6};
         for(int j=0;j<order.Length;j++){
             int k=order[j];
             int i=k;
-            if(j==5||j==7||j==9)menu.AddSeparator("");
+            if(j==6||j==8||j==10)menu.AddSeparator("");
             menu.AddItem(new GUIContent(Names[i]),false,()=>Open(k));
         }
         menu.DropDown(r);

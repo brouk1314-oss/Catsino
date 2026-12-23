@@ -6,7 +6,7 @@ using System.Linq;
 
 public sealed class CasinoWeaponStudio:EditorWindow
 {
-    const string Path="Assets/Scenes/WeaponWorkshop.unity";
+    static string Path=>CasinoWorkshopScenePaths.Weapon;
     [SerializeField] CasinoBalance draft,baseline;
     CasinoBalance live;
     [SerializeField] int index;

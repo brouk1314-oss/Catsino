@@ -207,7 +207,7 @@ public sealed class CasinoCharacterWorkbench : EditorWindow
         w.Show();
     }
 
-    const string StagePath = "Assets/Scenes/CharacterWorkshop.unity";
+    static string StagePath => CasinoWorkshopScenePaths.Character;
     CasinoCharacterStage stage;
     double previous;
     [MenuItem("Tools/NinelifeCat/场景/角色工作台")]

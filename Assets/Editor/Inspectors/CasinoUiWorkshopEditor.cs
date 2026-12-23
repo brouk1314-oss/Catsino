@@ -8,7 +8,7 @@ using System.Linq;
 
 public static class CasinoUiWorkshopEditor
 {
-    public const string ScenePath="Assets/Scenes/UIWorkshop.unity";
+    public static string ScenePath=>CasinoWorkshopScenePaths.UI;
     public const string GoldPath="Assets/Resources/CasinoGoldCounter.prefab";
     const string OldScenePath="Assets/Scenes/GoldUIWorkshop.unity";
     static void CopyRect(RectTransform from,RectTransform to)
